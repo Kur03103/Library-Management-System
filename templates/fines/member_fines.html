@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h3>My Fines</h3>
+    </div>
+    <div class="card-body">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Due Date</th>
+                    <th>Returned Date</th>
+                    <th>Amount</th>
+                    <th>Paid</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fine in fines %}
+                <tr>
+                    <td>{{ fine.transaction.copy.book.title }}</td>
+                    <td>{{ fine.transaction.due_date|date }}</td>
+                    <td>{{ fine.transaction.return_date|date }}</td>
+                    <td>${{ fine.amount }}</td>
+                    <td>${{ fine.paid_amount }}</td>
+                    <td>
+                        {% if fine.is_fully_paid %}
+                        <span class="badge bg-success">Paid</span>
+                        {% else %}
+                        <span class="badge bg-danger">Unpaid</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6">No fines on record.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" class="img-fluid rounded" alt="{{ book.title }}">
+            {% else %}
+            <div class="bg-secondary text-white d-flex align-items-center justify-content-center p-5 rounded"
+                style="height: 300px;">
+                <h3>No Cover</h3>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-md-8">
+            <h2>{{ book.title }}</h2>
+            <h5 class="text-muted">by {{ book.authors.all|join:", " }}</h5>
+
+            <table class="table mt-4">
+                <tr>
+                    <th>ISBN</th>
+                    <td>{{ book.isbn }}</td>
+                </tr>
+                <tr>
+                    <th>Category</th>
+                    <td>{{ book.category }}</td>
+                </tr>
+                <tr>
+                    <th>Publisher</th>
+                    <td>{{ book.publisher }}</td>
+                </tr>
+                <tr>
+                    <th>Language</th>
+                    <td>{{ book.language }}</td>
+                </tr>
+                <tr>
+                    <th>Published</th>
+                    <td>{{ book.publish_year }}</td>
+                </tr>
+                <tr>
+                    <th>Edition</th>
+                    <td>{{ book.edition }}</td>
+                </tr>
+                <tr>
+                    <th>Availability</th>
+                    <td>
+                        {% if book.available_copies > 0 %}
+                        <span class="badge bg-success">Available ({{ book.available_copies }})</span>
+                        {% else %}
+                        <span class="badge bg-danger">Not Available</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+
+            <div class="mt-4">
+                <h4>Description</h4>
+                <p>{{ book.description }}</p>
+            </div>
+
+            {% if user.is_staff %}
+            <div class="mt-4">
+                <a href="{% url 'book_edit' book.id %}" class="btn btn-warning">Edit Book</a>
+                <a href="{% url 'book_delete' book.id %}" class="btn btn-danger">Delete Book</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

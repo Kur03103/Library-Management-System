@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h3>My Borrowing History</h3>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Return Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tx in transactions %}
+                <tr class="{% if tx.is_overdue %}table-danger{% endif %}">
+                    <td>{{ tx.copy.book.title }}</td>
+                    <td>{{ tx.issue_date|date }}</td>
+                    <td>{{ tx.due_date|date }}</td>
+                    <td>{{ tx.return_date|date|default:"-" }}</td>
+                    <td>
+                        {% if tx.is_overdue %}
+                        <span class="badge bg-danger">Overdue</span>
+                        {% else %}
+                        <span class="badge bg-{{ tx.status|yesno:'success,primary,secondary' }}">{{ tx.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No borrowing history.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

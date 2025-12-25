@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="p-5 mb-4 bg-light rounded-3 border">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold">Modern Library Management</h1>
+        <p class="col-md-8 mx-auto fs-4">Explore our vast collection of books across various categories. Join us today
+            to start borrowing and learning.</p>
+        {% if not user.is_authenticated %}
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Join as Member</a>
+        {% else %}
+        <a href="{% url 'dashboard' %}" class="btn btn-success btn-lg">Go to My Dashboard</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Search Bar -->
+<div class="row mb-5 justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form action="{% url 'book_list' %}" method="get" class="row g-2">
+                    <div class="col-md-6">
+                        <input type="text" name="q" class="form-control form-control-lg"
+                            placeholder="Search by title, author, or ISBN...">
+                    </div>
+                    <div class="col-md-3">
+                        <select name="category" class="form-select form-select-lg">
+                            <option value="">All Categories</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat.id }}">{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Find Books</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Books -->
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h3>Recently Added</h3>
+    </div>
+    {% for book in latest_books %}
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }}"
+                style="height: 300px; object-fit: cover;">
+            {% else %}
+            <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                style="height: 300px;">
+                <span>No Cover</span>
+            </div>
+            {% endif %}
+            <div class="card-body text-center">
+                <h6 class="card-title text-truncate">{{ book.title }}</h6>
+                <p class="card-text small text-muted">{{ book.authors.all.0.name }}</p>
+                <a href="{% url 'book_detail' book.id %}" class="btn btn-sm btn-outline-primary">View Info</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center">Catalog is currently empty.</p>
+    {% endfor %}
+</div>
+{% endblock %}

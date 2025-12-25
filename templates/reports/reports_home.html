@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Library Reports</h2>
+        <p class="text-muted">Export data for analysis and record-keeping.</p>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Book Catalog Report</h5>
+                <p class="card-text">Generate a list of all book titles, ISBNs, and copy counts.</p>
+                <a href="{% url 'export_books_csv' %}" class="btn btn-primary"><i class="fas fa-download"></i> Export
+                    CSV</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Issued Books Report</h5>
+                <p class="card-text">Complete list of all borrow transactions and their current status.</p>
+                <a href="{% url 'export_issued_csv' %}" class="btn btn-primary"><i class="fas fa-download"></i> Export
+                    CSV</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
